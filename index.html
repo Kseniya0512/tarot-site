@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Астра Инсайт | Таролог с 4-летним опытом</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Музыкальный плеер -->
+    <div class="music-player" id="musicPlayer">
+        <button class="music-toggle" id="musicToggle" title="Включить/выключить музыку">
+            <span class="music-icon">🎵</span>
+        </button>
+        <audio id="ambientMusic" loop>
+            <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_24a259f7bb.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Главный экран -->
+    <section class="hero" id="hero">
+        <div class="stars" id="stars"></div>
+        <div class="mist" id="mist"></div>
+        <div class="hero-content">
+            <h1 class="hero-title fade-in">Астра Инсайт</h1>
+            <p class="hero-subtitle fade-in-delay">Таролог с развитой интуицией</p>
+            <p class="hero-experience fade-in-delay-2">4 года помогаю людям находить ответы в сложных ситуациях</p>
+            <a href="#magic-block" class="btn-primary fade-in-delay-3">Получить послание</a>
+            <a href="#contact" class="btn-secondary fade-in-delay-3">Записаться на расклад</a>
+        </div>
+        <div class="hero-decor">
+            <div class="moon"></div>
+            <div class="cats-row">
+                <span>🐈‍⬛</span><span>🐈‍⬛</span><span>🐈‍⬛</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✨ МАГИЧЕСКИЙ БЛОК - СЕРДЦЕ САЙТА ✨ -->
+    <section class="magic-block" id="magic-block">
+        <div class="magic-container">
+            <div class="magic-bg-effects">
+                <div class="glow-orb glow-orb-1"></div>
+                <div class="glow-orb glow-orb-2"></div>
+                <div class="fog-layer"></div>
+            </div>
+            
+            <div class="magic-content">
+                <div class="magic-header">
+                    <span class="magic-icon">🔮</span>
+                    <h2 class="magic-title">Это не случайно…</h2>
+                    <p class="magic-subtitle">Если ты здесь — значит, у тебя уже есть вопрос</p>
+                </div>
+
+                <!-- Вариант 1: Бесплатный вопрос -->
+                <div class="magic-offer" id="freeQuestionOffer">
+                    <div class="offer-card">
+                        <div class="offer-icon">💫</div>
+                        <h3>Бесплатный вопрос</h3>
+                        <p class="offer-text">Ты можешь задать один вопрос бесплатно, чтобы почувствовать мой подход</p>
+                        <ul class="offer-conditions">
+                            <li>✓ Только для новых клиентов</li>
+                            <li>✓ Краткий ответ в течение 24 часов</li>
+                            <li>✓ 1 вопрос в одни руки</li>
+                        </ul>
+                        <p class="offer-limitation">⚡ Каждый день я беру ограниченное количество бесплатных вопросов</p>
+                        <button class="btn-magic-primary" id="btnFreeQuestion">
+                            <span class="btn-text">👉 Задать вопрос бесплатно</span>
+                        </button>
+                        <p class="offer-personal">Я отвечу лично тебе</p>
+                    </div>
+                </div>
+
+                <!-- Разделитель -->
+                <div class="magic-divider">
+                    <span>или</span>
+                </div>
+
+                <!-- Вариант 2: Выбор карты -->
+                <div class="magic-cards-section">
+                    <p class="cards-intro">Доверься интуиции — выбери карту</p>
+                    <div class="mystic-cards" id="mysticCards">
+                        <div class="mystic-card" data-card="0">
+                            <div class="card-back"></div>
+                            <div class="card-front">
+                                <span class="card-emoji">🌙</span>
+                            </div>
+                        </div>
+                        <div class="mystic-card" data-card="1">
+                            <div class="card-back"></div>
+                            <div class="card-front">
+                                <span class="card-emoji">⭐</span>
+                            </div>
+                        </div>
+                        <div class="mystic-card" data-card="2">
+                            <div class="card-back"></div>
+                            <div class="card-front">
+                                <span class="card-emoji">☀️</span>
+                            </div>
+                        </div>
+                        <div class="mystic-card" data-card="3">
+                            <div class="card-back"></div>
+                            <div class="card-front">
+                                <span class="card-emoji">🔮</span>
+                            </div>
+                        </div>
+                        <div class="mystic-card" data-card="4">
+                            <div class="card-back"></div>
+                            <div class="card-front">
+                                <span class="card-emoji">🗝️</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Послание после выбора карты -->
+                    <div class="card-message" id="cardMessage">
+                        <div class="message-content">
+                            <span class="message-icon" id="messageIcon">✨</span>
+                            <h4 id="messageTitle">Послание карты</h4>
+                            <p id="messageText">Нажми на карту, чтобы получить послание</p>
+                            <p class="message-advice" id="messageAdvice"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Переход к записи -->
+                <div class="magic-cta" id="magicCTA">
+                    <p class="cta-text">Если откликнулось — ты можешь задать свой вопрос глубже</p>
+                    <a href="#contact" class="btn-magic-secondary">
+                        <span class="btn-text">👉 Получить полный расклад</span>
+                    </a>
+                </div>
+
+                <!-- Чёрный кот-проводник -->
+                <div class="magic-cat">
+                    <div class="cat-sitting" id="orionCat">
+                        <span class="cat-body">🐈‍⬛</span>
+                        <div class="cat-eyes">
+                            <span class="eye left"></span>
+                            <span class="eye right"></span>
+                        </div>
+                    </div>
+                    <p class="cat-message">Мой кот Орион чувствует твой вопрос...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАРТА ДНЯ - БЕСПЛАТНО -->
+    <section class="card-of-day" id="card-of-day">
+        <div class="container">
+            <h2 class="section-title">🎴 Карта Дня</h2>
+            <p class="card-day-intro">Получите бесплатное послание от карт прямо сейчас</p>
+            
+            <div class="card-draw-container">
+                <div class="drawn-card-container" id="drawnCardContainer">
+                    <div class="drawn-card" id="drawnCard">
+                        <div class="card-back-full"></div>
+                        <div class="card-front"></div>
+                    </div>
+                    <div class="card-reveal" id="cardReveal">
+                        <h3 id="cardName"></h3>
+                        <p id="cardMeaning"></p>
+                        <p id="cardAdvice" class="advice"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-draw-card" id="btnDrawCard">
+                <span class="btn-text">Вытянуть карту</span>
+                <span class="btn-sparkle">✨</span>
+            </button>
+            
+            <p class="card-day-note">Нажмите кнопку, сосредоточьтесь на вопросе и получите послание</p>
+        </div>
+    </section>
+
+    <!-- Кто я -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">Кто я</h2>
+                    <p class="about-text-content">
+                        Меня зовут Астра, и я вижу то, что скрыто от других глаз.
+                    </p>
+                    <p class="about-text-content">
+                        Уже 4 года я практикую Таро не как гадание, а как глубокий инструмент самопознания. 
+                        Мои карты говорят правду — иногда мягкую, иногда прямую, но всегда ту, что нужна именно вам.
+                    </p>
+                    <p class="about-text-content">
+                        Моя интуиция — это дар, который я оттачивала годами. Я чувствую энергию человека 
+                        и вижу скрытые связи между событиями. Таро для меня — это язык символов, 
+                        на котором вселенная говорит с нами.
+                    </p>
+                    <p class="about-text-content highlight">
+                        Я не даю пустых обещаний. Я показываю путь.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <div class="cat-image">
+                        <div class="cat-frame">
+                            <span class="cat-emoji">🐈‍⬛</span>
+                        </div>
+                        <p class="cat-caption">Мой спутник — чёрный кот Орион</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Чем могу помочь -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Чем могу помочь</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💕</div>
+                    <h3>Расклад на отношения</h3>
+                    <p>Поймёте истинные чувства партнёра, увидите перспективы и скрытые аспекты связи</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔮</div>
+                    <h3>Расклад на будущее</h3>
+                    <p>Увидите тенденции ближайших месяцев и сможете подготовиться к важным событиям</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3>Разбор ситуации</h3>
+                    <p>Глубокий анализ любой жизненной ситуации с поиском коренных причин</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">❓</div>
+                    <h3>Ответы на конкретные вопросы</h3>
+                    <p>Чёткие и ясные ответы на ваши самые важные вопросы</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Глубокая диагностика энергии</h3>
+                    <p>Проверка энергетического состояния, поиск блоков и точек роста</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Когда обращаться -->
+    <section class="when" id="when">
+        <div class="container">
+            <h2 class="section-title">Когда ко мне можно обращаться</h2>
+            <div class="when-grid">
+                <div class="when-item">
+                    <span class="when-icon">🌫️</span>
+                    <p>Когда есть сомнения и нужно прояснение</p>
+                </div>
+                <div class="when-item">
+                    <span class="when-icon">⚖️</span>
+                    <p>Когда сложно принять решение</p>
+                </div>
+                <div class="when-item">
+                    <span class="when-icon">🌀</span>
+                    <p>Когда чувствуешь застой или тревогу</p>
+                </div>
+                <div class="when-item">
+                    <span class="when-icon">👁️</span>
+                    <p>Когда нужен взгляд со стороны</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ценность -->
+    <section class="value" id="value">
+        <div class="container">
+            <h2 class="section-title">Какая ценность</h2>
+            <div class="value-list">
+                <div class="value-item">
+                    <span class="value-bullet">✦</span>
+                    <p>Помогаю увидеть скрытые причины происходящего</p>
+                </div>
+                <div class="value-item">
+                    <span class="value-bullet">✦</span>
+                    <p>Даю ясность и направление движения</p>
+                </div>
+                <div class="value-item">
+                    <span class="value-bullet">✦</span>
+                    <p>Поддерживаю в сложных периодах жизни</p>
+                </div>
+                <div class="value-item">
+                    <span class="value-bullet">✦</span>
+                    <p>Работаю через интуицию и символику Таро</p>
+                </div>
+                <div class="value-item">
+                    <span class="value-bullet">✦</span>
+                    <p>Без осуждения, с уважением к вашему пути</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Стоимость -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Стоимость</h2>
+            <div class="discount-banner">
+                <span class="discount-badge">-30%</span>
+                <span class="discount-text">Скидка 30% на первый расклад!</span>
+                <span class="discount-timer">⏳ Предложение ограничено</span>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Быстрый вопрос</h3>
+                    <p class="price-old">1 500 ₽</p>
+                    <p class="price">1 050 ₽</p>
+                    <p class="description">Один конкретный вопрос + краткий ответ</p>
+                    <p class="duration">15-20 минут</p>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="badge">🔥 Популярный</div>
+                    <div class="discount-sticker">Экономия 1 050 ₽</div>
+                    <h3>Полный расклад</h3>
+                    <p class="price-old">3 500 ₽</p>
+                    <p class="price">2 450 ₽</p>
+                    <p class="description">Разбор ситуации с разных сторон</p>
+                    <p class="duration">40-60 минут</p>
+                    <ul class="features">
+                        <li>Глубокий анализ</li>
+                        <li>Запись сессии</li>
+                        <li>Рекомендации</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <h3>Глубокий анализ</h3>
+                    <p class="price-old">7 000 ₽</p>
+                    <p class="price">4 900 ₽</p>
+                    <p class="description">Комплексная диагностика + план действий</p>
+                    <p class="duration">90-120 минут</p>
+                </div>
+            </div>
+            <p class="pricing-note">💫 Скидка 30% действует для новых клиентов на первый заказ</p>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title">Отзывы</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Астра увидела то, что я скрывала даже от себя. После сессии наконец-то поняла, в каком направлении двигаться»</p>
+                    <p class="review-author">— Анна К.</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Обращался с вопросом по отношениям. Всё, что сказала Астра, подтвердилось в течение месяца»</p>
+                    <p class="review-author">— Михаил Д.</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Была в полном тупике. После расклада появилась ясность и уверенность»</p>
+                    <p class="review-author">— Елена В.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Как записаться</h2>
+            <div class="contact-steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <p>Напишите мне в мессенджер</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <p>Укажите ваш вопрос или тему расклада</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <p>Выберите удобный формат и время</p>
+                </div>
+            </div>
+            <div class="contact-buttons">
+                <a href="https://t.me/yourusername" class="btn-telegram" target="_blank">
+                    <span class="btn-icon">✈</span> Написать в Telegram
+                </a>
+                <a href="https://wa.me/yourphone" class="btn-whatsapp" target="_blank">
+                    <span class="btn-icon">💬</span> Написать в WhatsApp
+                </a>
+            </div>
+            <p class="contact-note">Обычно отвечаю в течение 2-4 часов</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-decor">
+                <span class="footer-moon">🌙</span>
+                <span class="footer-star">⭐</span>
+                <span class="footer-crystal">🔮</span>
+            </div>
+            <p class="footer-text">Астра Инсайт © 2026</p>
+            <p class="footer-disclaimer">Таро — инструмент самопознания, не заменяет профессиональную помощь</p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для бесплатного вопроса -->
+    <div class="modal-overlay" id="questionModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-header">
+                <span class="modal-icon">💫</span>
+                <h3>Бесплатный вопрос тарологу</h3>
+            </div>
+            <div class="modal-body">
+                <p class="modal-text">Напишите ваш вопрос и контактные данные. Я отвечу в течение 24 часов.</p>
+                <form class="question-form" id="questionForm">
+                    <input type="text" placeholder="Ваше имя" required class="form-input">
+                    <input type="email" placeholder="Email или Telegram" required class="form-input">
+                    <textarea placeholder="Ваш вопрос..." rows="4" required class="form-textarea"></textarea>
+                    <button type="submit" class="btn-submit-question">
+                        <span>Отправить вопрос</span>
+                    </button>
+                </form>
+                <p class="modal-note">🔒 Ваши данные конфиденциальны</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
